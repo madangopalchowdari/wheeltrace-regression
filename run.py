@@ -108,7 +108,8 @@ def run_corpus(tool: Tool) -> dict[str, object]:
     rows = []
     for name, answers in document["answers"].items():
         result = tool(
-            "check", "--mode", "consumer", "--config", corpus / "manifests" / f"{name}.manifest.toml",
+            "check", "--mode", "consumer",
+            "--config", corpus / "manifests" / f"{name}.manifest.toml",
             "--registry", corpus / "snapshots" / f"{name}.json", "--format", "json", cwd=HERE,
         )  # fmt: skip
         try:
@@ -153,7 +154,7 @@ def markdown(suites: list[dict[str, object]], version: str, label: str) -> str:
             "",
             f"## {suite['title']}",
             "",
-            "| | Case | What it shows |",
+            "| Result | Case | What it shows |",
             "| --- | --- | --- |",
         ]
         for row in suite["rows"]:
