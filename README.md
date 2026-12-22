@@ -1,10 +1,10 @@
 # Regression results
 
-**✅ all 38 cases matched**, wheeltrace 0.1.0rc1, [commit 0b271b2](https://github.com/madangopalchowdari/wheeltrace/commit/0b271b243f02a6c2c6722a8ab6032796b926da68)
+**✅ all 38 cases matched**, wheeltrace 0.1.0rc1, [commit 4d6f2f0](https://github.com/madangopalchowdari/wheeltrace/commit/4d6f2f091ee79ef377c3bfdb29547719654c5ffe)
 
 ## Real PyPI releases, judged by uv
 
-| | Case | What it shows |
+| Result | Case | What it shows |
 | --- | --- | --- |
 | ✅ | cryptography 44.0.0 | uv 0.13.13 finds a wheel for 21 of 21 targets |
 | ✅ | docopt 0.6.2 | uv 0.13.13 finds a wheel for 0 of 21 targets |
@@ -25,7 +25,7 @@
 
 ## Publisher: a real C extension, built here
 
-| | Case | What it shows |
+| Result | Case | What it shows |
 | --- | --- | --- |
 | ✅ | Complete upload | Every built file is listed with the right digest |
 | ✅ | Upload stopped | One of four files is listed when the deadline passes |
@@ -39,7 +39,7 @@
 
 ## Consumer: real locks for cryptography and greenlet
 
-| | Case | What it shows |
+| Result | Case | What it shows |
 | --- | --- | --- |
 | ✅ | Complete lock, per-Python wheels | uv saved every greenlet file, so both systems are covered |
 | ✅ | Complete lock, abi3 wheels | One cryptography wheel serves many Python versions |
@@ -55,4 +55,4 @@
 | ✅ | The locked wheel was yanked | Regression: this passed before commit 0f05470 |
 | ✅ | Only one of several wheels compared | Regression: content was called verified before commit 0f05470 |
 
-[Workflow run](https://github.com/madangopalchowdari/wheeltrace-regression/actions/runs/51166921752), 2026-12-22 20:53 UTC
+[Workflow run](https://github.com/madangopalchowdari/wheeltrace-regression/actions/runs/51167825780), 2026-12-22 20:57 UTC
