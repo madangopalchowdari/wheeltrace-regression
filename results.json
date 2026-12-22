@@ -1,0 +1,207 @@
+[
+ {
+  "title": "Real PyPI releases, judged by uv",
+  "rows": [
+   {
+    "name": "cryptography 44.0.0",
+    "why": "uv 0.13.13 finds a wheel for 21 of 21 targets",
+    "problems": []
+   },
+   {
+    "name": "docopt 0.6.2",
+    "why": "uv 0.13.13 finds a wheel for 0 of 21 targets",
+    "problems": []
+   },
+   {
+    "name": "greenlet 3.1.1",
+    "why": "uv 0.13.13 finds a wheel for 14 of 21 targets",
+    "problems": []
+   },
+   {
+    "name": "idna 3.10",
+    "why": "uv 0.13.13 finds a wheel for 21 of 21 targets",
+    "problems": []
+   },
+   {
+    "name": "lxml 5.3.0",
+    "why": "uv 0.13.13 finds a wheel for 14 of 21 targets",
+    "problems": []
+   },
+   {
+    "name": "markupsafe 3.0.2",
+    "why": "uv 0.13.13 finds a wheel for 14 of 21 targets",
+    "problems": []
+   },
+   {
+    "name": "numpy 2.2.1",
+    "why": "uv 0.13.13 finds a wheel for 14 of 21 targets",
+    "problems": []
+   },
+   {
+    "name": "orjson 3.10.12",
+    "why": "uv 0.13.13 finds a wheel for 14 of 21 targets",
+    "problems": []
+   },
+   {
+    "name": "psutil 6.1.1",
+    "why": "uv 0.13.13 finds a wheel for 18 of 21 targets",
+    "problems": []
+   },
+   {
+    "name": "pydantic-core 2.27.2",
+    "why": "uv 0.13.13 finds a wheel for 14 of 21 targets",
+    "problems": []
+   },
+   {
+    "name": "pywin32 308",
+    "why": "uv 0.13.13 finds a wheel for 2 of 21 targets",
+    "problems": []
+   },
+   {
+    "name": "pyyaml 6.0.2",
+    "why": "uv 0.13.13 finds a wheel for 14 of 21 targets",
+    "problems": []
+   },
+   {
+    "name": "rapidfuzz 3.11.0",
+    "why": "uv 0.13.13 finds a wheel for 14 of 21 targets",
+    "problems": []
+   },
+   {
+    "name": "ruff 0.8.4",
+    "why": "uv 0.13.13 finds a wheel for 21 of 21 targets",
+    "problems": []
+   },
+   {
+    "name": "sampleproject 4.0.0",
+    "why": "uv 0.13.13 finds a wheel for 21 of 21 targets",
+    "problems": []
+   },
+   {
+    "name": "uvloop 0.21.0",
+    "why": "uv 0.13.13 finds a wheel for 12 of 21 targets",
+    "problems": []
+   }
+  ]
+ },
+ {
+  "title": "Publisher: a real C extension, built here",
+  "rows": [
+   {
+    "name": "Complete upload",
+    "why": "Every built file is listed with the right digest",
+    "problems": []
+   },
+   {
+    "name": "Upload stopped",
+    "why": "One of four files is listed when the deadline passes",
+    "problems": []
+   },
+   {
+    "name": "Upload still running",
+    "why": "The same files before the deadline prove nothing yet",
+    "problems": []
+   },
+   {
+    "name": "Partial, then complete",
+    "why": "A failed lookup in between does not spoil the final answer",
+    "problems": []
+   },
+   {
+    "name": "PyPI unreachable",
+    "why": "Failed lookups never count as missing files",
+    "problems": []
+   },
+   {
+    "name": "Yanked file",
+    "why": "A listed but yanked file is a gap",
+    "problems": []
+   },
+   {
+    "name": "Different content",
+    "why": "The listed digest is not the digest of the file that was built",
+    "problems": []
+   },
+   {
+    "name": "Build job skipped",
+    "why": "A file that was never built is a build gap, not a slow upload",
+    "problems": []
+   },
+   {
+    "name": "No build evidence",
+    "why": "Without an inventory the publisher check cannot pass",
+    "problems": []
+   }
+  ]
+ },
+ {
+  "title": "Consumer: real locks for cryptography and greenlet",
+  "rows": [
+   {
+    "name": "Complete lock, per-Python wheels",
+    "why": "uv saved every greenlet file, so both systems are covered",
+    "problems": []
+   },
+   {
+    "name": "Complete lock, abi3 wheels",
+    "why": "One cryptography wheel serves many Python versions",
+    "problems": []
+   },
+   {
+    "name": "Lock made during the upload",
+    "why": "The upload of greenlet 3.1.1 took 74 minutes. A lock from minute 33 has no Alpine ARM wheel",
+    "problems": []
+   },
+   {
+    "name": "The same lock with its cutoff",
+    "why": "`exclude-newer` may explain the missing wheel, so the answer is inconclusive",
+    "problems": []
+   },
+   {
+    "name": "Lock limited to one system",
+    "why": "`environments` may explain the missing wheel",
+    "problems": []
+   },
+   {
+    "name": "Old Python left out on purpose",
+    "why": "The lock needs Python 3.13, so it may omit the 3.12 file",
+    "problems": []
+   },
+   {
+    "name": "Old Python left out but needed",
+    "why": "The same omission is a gap for someone who runs Python 3.12",
+    "problems": []
+   },
+   {
+    "name": "No wheel exists",
+    "why": "greenlet 3.1.1 has only source code for Python 3.14",
+    "problems": []
+   },
+   {
+    "name": "pylock.toml",
+    "why": "A real `uv export` covers both systems",
+    "problems": []
+   },
+   {
+    "name": "pylock.toml with an omission",
+    "why": "The format does not record why a file is missing",
+    "problems": []
+   },
+   {
+    "name": "Unknown lock revision",
+    "why": "A future format is declined, not guessed",
+    "problems": []
+   },
+   {
+    "name": "The locked wheel was yanked",
+    "why": "Regression: this passed before commit 0f05470",
+    "problems": []
+   },
+   {
+    "name": "Only one of several wheels compared",
+    "why": "Regression: content was called verified before commit 0f05470",
+    "problems": []
+   }
+  ]
+ }
+]
