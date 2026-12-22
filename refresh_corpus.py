@@ -79,11 +79,13 @@ def main() -> None:
                 answers.setdefault(name, {})[target] = uv_finds_a_wheel(
                     name, version, python, platform
                 )
-        (CORPUS / "manifests" / f"{name}.manifest.toml").write_text("\n".join(lines) + "\n")
+        (CORPUS / "manifests" / f"{name}.manifest.toml").write_text(
+            "\n".join(lines) + "\n", encoding="utf-8"
+        )
         print(name, version, sum(answers[name].values()), "of", len(answers[name]))
     uv = subprocess.run(["uv", "--version"], capture_output=True, text=True, check=True)
     document = {"judge": " ".join(uv.stdout.split()[:2]), "releases": RELEASES, "answers": answers}
-    (CORPUS / "uv-answers.json").write_text(json.dumps(document, indent=1) + "\n")
+    (CORPUS / "uv-answers.json").write_text(json.dumps(document, indent=1) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
