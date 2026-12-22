@@ -1,6 +1,6 @@
 # Regression results
 
-**✅ all 38 cases matched**, wheeltrace 0.1.0rc1, [commit 4d6f2f0](https://github.com/madangopalchowdari/wheeltrace/commit/4d6f2f091ee79ef377c3bfdb29547719654c5ffe)
+**✅ all 38 cases matched**, wheeltrace 0.1.0rc1, [commit 4a4d970](https://github.com/madangopalchowdari/wheeltrace/commit/4a4d970546b97b4dae4ef34a0c93dc1bcaf8f8a1)
 
 ## Real PyPI releases, judged by uv
 
@@ -55,4 +55,4 @@
 | ✅ | The locked wheel was yanked | Regression: this passed before commit 0f05470 |
 | ✅ | Only one of several wheels compared | Regression: content was called verified before commit 0f05470 |
 
-[Workflow run](https://github.com/madangopalchowdari/wheeltrace-regression/actions/runs/51167825780), 2026-12-22 20:57 UTC
+[Workflow run](https://github.com/madangopalchowdari/wheeltrace-regression/actions/runs/51170834458), 2026-12-22 21:11 UTC
